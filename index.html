@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete DSA Notes Roadmap</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        dark: {
+                            bg: '#0B0F17',
+                            card: '#111827',
+                            border: '#1F2937',
+                            hover: '#1E293B',
+                        },
+                        brand: {
+                            emerald: '#10B981',
+                            cyan: '#06B6D4',
+                            purple: '#8B5CF6',
+                            amber: '#F59E0B',
+                            pink: '#EC4899',
+                            blue: '#3B82F6'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #080C14;
+            color: #F3F4F6;
+        }
+        .glow-emerald {
+            box-shadow: 0 0 35px -5px rgba(16, 185, 129, 0.25);
+        }
+        .glow-purple {
+            box-shadow: 0 0 35px -5px rgba(139, 92, 246, 0.25);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #38BDF8 0%, #818CF8 50%, #C084FC 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gradient-badge {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(6, 182, 212, 0.15) 100%);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #0B0F17;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #1F2937;
+            border-radius: 3px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #374151;
+        }
+        @media print {
+            .no-print { display: none !important; }
+            body { background-color: #ffffff; color: #000000; }
+            .bg-dark-card { background-color: #f8fafc !important; border: 1px solid #e2e8f0 !important; color: #0f172a !important; }
+            .text-gray-400, .text-gray-300 { color: #334155 !important; }
+            .text-white { color: #0f172a !important; }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen custom-scrollbar pb-16">
+
+    <!-- Top Glow Effect -->
+    <div class="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-gradient-to-b from-blue-900/20 via-purple-900/10 to-transparent blur-3xl pointer-events-none -z-10"></div>
+
+    <!-- Header Section -->
+    <header class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-8 text-center">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full gradient-badge text-emerald-400 text-xs font-semibold uppercase tracking-wider mb-4">
+            <i class="fa-solid fa-graduation-cap"></i> Zero to Hero Masterclass Curriculum
+        </div>
+        
+        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight mb-4">
+            📚 Complete <span class="gradient-text">DSA Notes</span> From Scratch
+        </h1>
+        
+        <p class="text-gray-400 max-w-3xl mx-auto text-base sm:text-lg mb-8">
+            Comprehensive 20-Module Study Guide & Interview Roadmap featuring 500+ Practice Problems, Visualizations, Dry Runs, and Python Code Implementations.
+        </p>
+
+        <!-- Stats Bar -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-4xl mx-auto mb-10">
+            <div class="bg-dark-card/80 border border-dark-border p-3.5 rounded-xl text-center backdrop-blur">
+                <div class="text-2xl font-bold text-emerald-400">20</div>
+                <div class="text-xs text-gray-400 font-medium">Structured Modules</div>
+            </div>
+            <div class="bg-dark-card/80 border border-dark-border p-3.5 rounded-xl text-center backdrop-blur">
+                <div class="text-2xl font-bold text-cyan-400">500+</div>
+                <div class="text-xs text-gray-400 font-medium">Practice Problems</div>
+            </div>
+            <div class="bg-dark-card/80 border border-dark-border p-3.5 rounded-xl text-center backdrop-blur">
+                <div class="text-2xl font-bold text-purple-400">🐍 Python</div>
+                <div class="text-xs text-gray-400 font-medium">Code Solutions</div>
+            </div>
+            <div class="bg-dark-card/80 border border-dark-border p-3.5 rounded-xl text-center backdrop-blur">
+                <div class="text-2xl font-bold text-amber-400">4 Volumes</div>
+                <div class="text-xs text-gray-400 font-medium">Step-by-Step Plan</div>
+            </div>
+        </div>
+
+        <!-- Controls / Search / Volume Filters -->
+        <div class="no-print bg-dark-card/90 border border-dark-border p-4 rounded-2xl max-w-5xl mx-auto shadow-2xl backdrop-blur">
+            <div class="flex flex-col md:flex-row gap-4 items-center justify-between mb-4">
+                <!-- Search Bar -->
+                <div class="relative w-full md:w-80">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                    <input type="text" id="searchInput" onkeyup="filterModules()" placeholder="Search topic (e.g. Kadane, KMP, Graph)..." 
+                        class="w-full pl-10 pr-4 py-2 bg-slate-900 border border-gray-700 rounded-lg text-sm focus:outline-none focus:border-cyan-500 text-white placeholder-gray-500 transition">
+                </div>
+
+                <!-- Print & Expand Actions -->
+                <div class="flex items-center gap-2 w-full md:w-auto justify-end">
+                    <button onclick="toggleAllCards()" id="toggleBtn" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-xs font-semibold rounded-lg text-gray-300 border border-gray-700 transition flex items-center gap-2">
+                        <i class="fa-solid fa-arrows-up-down"></i> Expand / Collapse All
+                    </button>
+                    <button onclick="window.print()" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold rounded-lg text-white transition flex items-center gap-2 shadow-lg shadow-emerald-900/30">
+                        <i class="fa-solid fa-print"></i> Print / Export PDF
+                    </button>
+                </div>
+            </div>
+
+            <!-- Volume Filter Tabs -->
+            <div class="flex flex-wrap gap-2 pt-2 border-t border-gray-800 text-xs font-medium">
+                <button onclick="filterVolume('all')" class="vol-btn active px-3 py-1.5 rounded-lg bg-cyan-600 text-white transition">All Modules (20)</button>
+                <button onclick="filterVolume('vol1')" class="vol-btn px-3 py-1.5 rounded-lg bg-slate-800 text-gray-300 hover:bg-slate-700 transition">Vol 1: Fundamentals & Strings (1-5)</button>
+                <button onclick="filterVolume('vol2')" class="vol-btn px-3 py-1.5 rounded-lg bg-slate-800 text-gray-300 hover:bg-slate-700 transition">Vol 2: DS & Sorting (6-11)</button>
+                <button onclick="filterVolume('vol3')" class="vol-btn px-3 py-1.5 rounded-lg bg-slate-800 text-gray-300 hover:bg-slate-700 transition">Vol 3: Trees & Graphs (12-14)</button>
+                <button onclick="filterVolume('vol4')" class="vol-btn px-3 py-1.5 rounded-lg bg-slate-800 text-gray-300 hover:bg-slate-700 transition">Vol 4: DP & Advanced (15-20)</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Global "Every Topic Includes" Infographic Bar -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
+        <div class="bg-gradient-to-r from-slate-900 via-slate-900/90 to-slate-900 border border-indigo-500/30 rounded-2xl p-6 shadow-xl relative overflow-hidden">
+            <div class="absolute -right-10 -bottom-10 w-48 h-48 bg-indigo-600/10 rounded-full blur-2xl"></div>
+            
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div>
+                    <h2 class="text-xl font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-square-check text-emerald-400"></i> What Every Topic Included Covers
+                    </h2>
+                    <p class="text-gray-400 text-xs sm:text-sm mt-1">Standardized multi-dimensional methodology applied to every algorithm and data structure.</p>
+                </div>
+                
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 text-xs">
+                    <span class="px-2.5 py-1.5 bg-slate-800/80 border border-slate-700 rounded-lg text-gray-200 flex items-center gap-2"><span class="text-base">📖</span> Beginner Theory</span>
+                    <span class="px-2.5 py-1.5 bg-slate-800/80 border border-slate-700 rounded-lg text-gray-200 flex items-center gap-2"><span class="text-base">🖼️</span> Diagrams & Visuals</span>
+                    <span class="px-2.5 py-1.5 bg-slate-800/80 border border-slate-700 rounded-lg text-gray-200 flex items-center gap-2"><span class="text-base">🔍</span> Step-by-Step Dry Run</span>
+                    <span class="px-2.5 py-1.5 bg-slate-800/80 border border-slate-700 rounded-lg text-gray-200 flex items-center gap-2"><span class="text-base">💡</span> Brute Force Solution</span>
+                    <span class="px-2.5 py-1.5 bg-slate-800/80 border border-slate-700 rounded-lg text-gray-200 flex items-center gap-2"><span class="text-base">⚡</span> Optimized Solution</span>
+                    <span class="px-2.5 py-1.5 bg-slate-800/80 border border-slate-700 rounded-lg text-gray-200 flex items-center gap-2"><span class="text-base">📊</span> Time & Space Analysis</span>
+                    <span class="px-2.5 py-1.5 bg-slate-800/80 border border-slate-700 rounded-lg text-gray-200 flex items-center gap-2"><span class="text-base">🐍</span> Clean Python Code</span>
+                    <span class="px-2.5 py-1.5 bg-slate-800/80 border border-slate-700 rounded-lg text-gray-200 flex items-center gap-2"><span class="text-base">📄</span> Revision Cheat Sheet</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Grid of Modules -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div id="modulesContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- MODULE 1 -->
+            <div class="module-card vol1 bg-dark-card border border-dark-border hover:border-emerald-500/50 rounded-2xl p-5 transition-all duration-200 flex flex-col justify-between" data-volume="1">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">MODULE 01</span>
+                        <span class="text-xs text-gray-400 font-medium"><i class="fa-solid fa-layer-group text-emerald-400 mr-1"></i> Vol 1</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-rocket text-emerald-400"></i> Introduction to DSA
+                    </h3>
+                    <ul class="text-xs text-gray-300 space-y-1.5 mb-4 pl-1">
+                        <li>• What is Data Structure?</li>
+                        <li>• What is Algorithm?</li>
+                        <li>• Why companies ask DSA</li>
+                        <li>• How to approach coding interviews</li>
+                        <li>• Problem-solving methodology</li>
+                        <li>• Dry run techniques</li>
+                        <li>• Common mistakes</li>
+                    </ul>
+                </div>
+                <div class="pt-3 border-t border-gray-800 flex items-center justify-between text-xs text-gray-400">
+                    <span><i class="fa-solid fa-book-open text-gray-500"></i> Fundamentals</span>
+                    <span class="text-emerald-400 font-semibold">Starter Level</span>
+                </div>
+            </div>
+
+            <!-- MODULE 2 -->
+            <div class="module-card vol1 bg-dark-card border border-dark-border hover:border-cyan-500/50 rounded-2xl p-5 transition-all duration-200 flex flex-col justify-between" data-volume="1">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">MODULE 02</span>
+                        <span class="text-xs text-gray-400 font-medium"><i class="fa-solid fa-layer-group text-cyan-400 mr-1"></i> Vol 1</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-stopwatch text-cyan-400"></i> Time & Space Complexity
+                    </h3>
+                    <ul class="text-xs text-gray-300 space-y-1.5 mb-4 pl-1">
+                        <li>• Big O Notation ($O$), Big $\Omega$, Big $\Theta$</li>
+                        <li>• Time Complexity Reference Table</li>
+                        <li>• Space Complexity Analysis</li>
+                        <li>• Amortized Analysis</li>
+                        <li>• Complexity Cheat Sheet</li>
+                        <li>• <strong>50 Practice Questions</strong></li>
+                    </ul>
+                </div>
+                <div class="pt-3 border-t border-gray-800 flex items-center justify-between text-xs text-gray-400">
+                    <span><i class="fa-solid fa-clipboard-check text-gray-500"></i> 50 Questions</span>
+                    <span class="text-cyan-400 font-semibold">Core Concept</span>
+                </div>
+            </div>
+
+            <!-- MODULE 3 -->
+            <div class="module-card vol1 bg-dark-card border border-dark-border hover:border-blue-500/50 rounded-2xl p-5 transition-all duration-200 flex flex-col justify-between" data-volume="1">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-blue-500/10 text-blue-400 border border-blue-500/20">MODULE 03</span>
+                        <span class="text-xs text-gray-400 font-medium"><i class="fa-solid fa-layer-group text-blue-400 mr-1"></i> Vol 1</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-list-ol text-blue-400"></i> Arrays
+                    </h3>
+                    <ul class="text-xs text-gray-300 space-y-1.5 mb-4 pl-1">
+                        <li>• Array Basics, Static vs Dynamic Arrays</li>
+                        <li>• Traversal, Insertion, Deletion, Searching</li>
+                        <li>• Prefix Sum & Difference Array</li>
+                        <li>• Kadane's Algorithm</li>
+                        <li>• Sliding Window & Two Pointers</li>
+                        <li>• Binary Search on Arrays</li>
+                        <li>• Interview Patterns & Python Solutions</li>
+                    </ul>
+                </div>
+                <div class="pt-3 border-t border-gray-800 flex items-center justify-between text-xs text-gray-400">
+                    <span><i class="fa-solid fa-code text-gray-500"></i> 40+ Questions</span>
+                    <span class="text-blue-400 font-semibold">Essential</span>
+                </div>
+            </div>
+
+            <!-- MODULE 4 -->
+            <div class="module-card vol1 bg-dark-card border border-dark-border hover:border-indigo-500/50 rounded-2xl p-5 transition-all duration-200 flex flex-col justify-between" data-volume="1">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">MODULE 04</span>
+                        <span class="text-xs text-gray-400 font-medium"><i class="fa-solid fa-layer-group text-indigo-400 mr-1"></i> Vol 1</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-quote-left text-indigo-400"></i> Strings
+                    </h3>
+                    <ul class="text-xs text-gray-300 space-y-1.5 mb-4 pl-1">
+                        <li>• String Operations & Immutability</li>
+                        <li>• Pattern Matching & Frequency Counting</li>
+                        <li>• Palindrome Verification & String Hashing</li>
+                        <li>• Sliding Window on Strings</li>
+                        <li>• Advanced: KMP, Rabin-Karp, Z Algorithm</li>
+                    </ul>
+                </div>
+                <div class="pt-3 border-t border-gray-800 flex items-center justify-between text-xs text-gray-400">
+                    <span><i class="fa-solid fa-code text-gray-500"></i> 35+ Questions</span>
+                    <span class="text-indigo-400 font-semibold">High Frequency</span>
+                </div>
+            </div>
+
+            <!-- MODULE 5 -->
+            <div class="module-card vol1 bg-dark-card border border-dark-border hover:border-purple-500/50 rounded-2xl p-5 transition-all duration-200 flex flex-col justify-between" data-volume="1">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-purple-500/10 text-purple-400 border border-purple-500/20">MODULE 05</span>
+                        <span class="text-xs text-gray-400 font-medium"><i class="fa-solid fa-layer-group text-purple-400 mr-1"></i> Vol 1</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-rotate-left text-purple-400"></i> Recursion
+                    </h3>
+                    <ul class="text-xs text-gray-300 space-y-1.5 mb-4 pl-1">
+                        <li>• Base Case Formulation</li>
+                        <li>• Recursive Tree Construction</li>
+                        <li>• Call Stack Memory Behavior</li>
+                        <li>• Tail Recursion Optimization</li>
+                        <li>• Backtracking Basics & Recursion Tricks</li>
+                    </ul>
+                </div>
+                <div class="pt-3 border-t border-gray-800 flex items-center justify-between text-xs text-gray-400">
+                    <span><i class="fa-solid fa-code text-gray-500"></i> 25+ Questions</span>
+                    <span class="text-purple-400 font-semibold">Mindset Building</span>
+                </div>
+            </div>
+
+            <!-- MODULE 6 -->
+            <div class="module-card vol2 bg-dark-card border border-dark-border hover:border-pink-500/50 rounded-2xl p-5 transition-all duration-200 flex flex-col justify-between" data-volume="2">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-pink-500/10 text-pink-400 border border-pink-500/20">MODULE 06</span>
+                        <span class="text-xs text-gray-400 font-medium"><i class="fa-solid fa-layer-group text-pink-400 mr-1"></i> Vol 2</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-arrow-down-a-z text-pink-400"></i> Sorting Algorithms
+                    </h3>
+                    <ul class="text-xs text-gray-300 space-y-1.5 mb-4 pl-1">
+                        <li>• Bubble, Selection, Insertion Sort</li>
+                        <li>• Merge Sort & Quick Sort</li>
+                        <li>• Heap Sort, Counting Sort</li>
+                        <li>• Radix Sort & Bucket Sort</li>
+                        <li>• <em>Includes Theory, Visuals, Dry Run, Python Code, Complexity Analysis</em></li>
+                    </ul>
+                </div>
+                <div class="pt-3 border-t border-gray-800 flex items-center justify-between text-xs text-gray-400">
+                    <span><i class="fa-solid fa-diagram-project text-gray-500"></i> 9 Algorithms</span>
+                    <span class="text-pink-400 font-semibold">Core Algorithmic</span>
+                </div>
+            </div>
+
+            <!-- MODULE 7 -->
+            <div class="module-card vol2 bg-dark-card border border-dark-border hover:border-rose-500/50 rounded-2xl p-5 transition-all duration-200 flex flex-col justify-between" data-volume="2">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-rose-500/10 text-rose-400 border border-rose-500/20">MODULE 07</span>
+                        <span class="text-xs text-gray-400 font-medium"><i class="fa-solid fa-layer-group text-rose-400 mr-1"></i> Vol 2</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-magnifying-glass-location text-rose-400"></i> Searching
+                    </h3>
+                    <ul class="text-xs text-gray-300 space-y-1.5 mb-4 pl-1">
+                        <li>• Linear Search vs Binary Search</li>
+                        <li>• Lower Bound & Upper Bound</li>
+                        <li>• Binary Search on Answer Space</li>
+                        <li>• Search in Rotated Sorted Array</li>
+                        <li>• Infinite Array & Peak Element Search</li>
+                    </ul>
+                </div>
+                <div class="pt-3 border-t border-gray-800 flex items-center justify-between text-xs text-gray-400">
+                    <span><i class="fa-solid fa-bullseye text-gray-500"></i> Binary Search Mastery</span>
+                    <span class="text-rose-400 font-semibold">High Priority</span>
+                </div>
+            </div>
+
+            <!-- MODULE 8 -->
+            <div class="module-card vol2 bg-dark-card border border-dark-border hover:border-amber-500/50 rounded-2xl p-5 transition-all duration-200 flex flex-col justify-between" data-volume="2">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20">MODULE 08</span>
+                        <span class="text-xs text-gray-400 font-medium"><i class="fa-solid fa-layer-group text-amber-400 mr-1"></i> Vol 2</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-hashtag text-amber-400"></i> Hashing
+                    </h3>
+                    <ul class="text-xs text-gray-300 space-y-1.5 mb-4 pl-1">
+                        <li>• Hash Tables, Hash Maps & Hash Sets</li>
+                        <li>• Collision Handling Techniques</li>
+                        <li>• Frequency Arrays & Counting</li>
+                        <li>• Key Interview Tricks & Patterns</li>
+                    </ul>
+                </div>
+                <div class="pt-3 border-t border-gray-800 flex items-center justify-between text-xs text-gray-400">
+                    <span><i class="fa-solid fa-code text-gray-500"></i> 30 Questions</span>
+                    <span class="text-amber-400 font-semibold">Time-Saver DS</span>
+                </div>
+            </div>
+
+            <!-- MODULE 9 -->
+            <div class="module-card vol2 bg-dark-card border border-dark-border hover:border-emerald-500/50 rounded-2xl p-5 transition-all duration-200 flex flex-col justify-between" data-volume="2">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">MODULE 09</span>
+                        <span class="text-xs text-gray-400 font-medium"><i class="fa-solid fa-layer-group text-emerald-400 mr-1"></i> Vol 2</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-link text-emerald-400"></i> Linked Lists
+                    </h3>
+                    <ul class="text-xs text-gray-300 space-y-1.5 mb-4 pl-1">
+                        <li>• Singly, Doubly & Circular Linked Lists</li>
+                        <li>• Reversal & Merging Techniques</li>
+                        <li>• Floyd's Cycle Detection</li>
+                        <li>• Fast & Slow Pointer Strategy</li>
+                        <li>• LRU Cache Implementation Basics</li>
+                    </ul>
+                </div>
+                <div class="pt-3 border-t border-gray-800 flex items-center justify-between text-xs text-gray-400">
+                    <span><i class="fa-solid fa-code text-gray-500"></i> 35 Questions</span>
+                    <span class="text-emerald-400 font-semibold">Pointer Heavy</span>
+                </div>
+            </div>
+
+            <!-- MODULE 10 -->
+            <div class="module-card vol2 bg-dark-card border border-dark-border hover:border-teal-500/50 rounded-2xl p-5 transition-all duration-200 flex flex-col justify-between" data-volume="2">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-teal-500/10 text-teal-400 border border-teal-500/20">MODULE 10</span>
+                        <span class="text-xs text-gray-400 font-medium"><i class="fa-solid fa-layer-group text-teal-400 mr-1"></i> Vol 2</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-layer-group text-teal-400"></i> Stack
+                    </h3>
+                    <ul class="text-xs text-gray-300 space-y-1.5 mb-4 pl-1">
+                        <li>• Stack Implementation (LIFO)</li>
+                        <li>• Practical Real-World Applications</li>
+                        <li>• Monotonic Stack Pattern</li>
+                        <li>• Expression Evaluation (Infix/Postfix)</li>
+                        <li>• Parentheses & Largest Histogram Problems</li>
+                    </ul>
+                </div>
+                <div class="pt-3 border-t border-gray-800 flex items-center justify-between text-xs text-gray-400">
+                    <span><i class="fa-solid fa-microchip text-gray-500"></i> LIFO Data Structure</span>
+                    <span class="text-teal-400 font-semibold">Interview Favorite</span>
+                </div>
+            </div>
+
+            <!-- MODULE 11 -->
+            <div class="module-card vol2 bg-dark-card border border-dark-border hover:border-cyan-500/50 rounded-2xl p-5 transition-all duration-200 flex flex-col justify-between" data-volume="2">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">MODULE 11</span>
+                        <span class="text-xs text-gray-400 font-medium"><i class="fa-solid fa-layer-group text-cyan-400 mr-1"></i> Vol 2</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-[#06B6D4] fa-bars-staggered text-cyan-400"></i> Queue
+                    </h3>
+                    <ul class="text-xs text-gray-300 space-y-1.5 mb-4 pl-1">
+                        <li>• Standard Queue Implementation (FIFO)</li>
+                        <li>• Circular Queue</li>
+                        <li>• Deque (Double-Ended Queue)</li>
+                        <li>• Priority Queue Overview</li>
+                        <li>• Monotonic Queue Pattern</li>
+                    </ul>
+                </div>
+                <div class="pt-3 border-t border-gray-800 flex items-center justify-between text-xs text-gray-400">
+                    <span><i class="fa-solid fa-sliders text-gray-500"></i> FIFO Data Structure</span>
+                    <span class="text-cyan-400 font-semibold">Core Concept</span>
+                </div>
+            </div>
+
+            <!-- MODULE 12 -->
+            <div class="module-card vol3 bg-dark-card border border-dark-border hover:border-emerald-500/50 rounded-2xl p-5 transition-all duration-200 flex flex-col justify-between" data-volume="3">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">MODULE 12</span>
+                        <span class="text-xs text-gray-400 font-medium"><i class="fa-solid fa-layer-group text-emerald-400 mr-1"></i> Vol 3</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-network-wired text-emerald-400"></i> Trees
+                    </h3>
+                    <ul class="text-xs text-gray-300 space-y-1.5 mb-4 pl-1">
+                        <li>• Binary Tree & Binary Search Tree (BST)</li>
+                        <li>• Traversals: Pre/In/Post Order, DFS, BFS</li>
+                        <li>• Tree Diameter, Lowest Common Ancestor (LCA)</li>
+                        <li>• Tree Views (Top, Bottom, Left, Right)</li>
+                        <li>• Tree Serialization & Deserialization</li>
+                        <li>• Advanced Trees: Segment & Fenwick Trees</li>
+                    </ul>
+                </div>
+                <div class="pt-3 border-t border-gray-800 flex items-center justify-between text-xs text-gray-400">
+                    <span><i class="fa-solid fa-code text-gray-500"></i> 50+ Questions</span>
+                    <span class="text-emerald-400 font-semibold">Tier-1 Priority</span>
+                </div>
+            </div>
+
+            <!-- MODULE 13 -->
+            <div class="module-card vol3 bg-dark-card border border-dark-border hover:border-amber-500/50 rounded-2xl p-5 transition-all duration-200 flex flex-col justify-between" data-volume="3">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20">MODULE 13</span>
+                        <span class="text-xs text-gray-400 font-medium"><i class="fa-solid fa-layer-group text-amber-400 mr-1"></i> Vol 3</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-cubes text-amber-400"></i> Heap & Priority Queue
+                    </h3>
+                    <ul class="text-xs text-gray-300 space-y-1.5 mb-4 pl-1">
+                        <li>• Min Heap & Max Heap Properties</li>
+                        <li>• Heapify Algorithm & Construction</li>
+                        <li>• Priority Queue Usage</li>
+                        <li>• Top K Frequent / Largest Elements</li>
+                        <li>• Continuous Median Stream Problems</li>
+                    </ul>
+                </div>
+                <div class="pt-3 border-t border-gray-800 flex items-center justify-between text-xs text-gray-400">
+                    <span><i class="fa-solid fa-arrow-up-wide-short text-gray-500"></i> Top-K Pattern</span>
+                    <span class="text-amber-400 font-semibold">High Frequency</span>
+                </div>
+            </div>
+
+            <!-- MODULE 14 -->
+            <div class="module-card vol3 bg-dark-card border border-dark-border hover:border-purple-500/50 rounded-2xl p-5 transition-all duration-200 flex flex-col justify-between" data-volume="3">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-purple-500/10 text-purple-400 border border-purple-500/20">MODULE 14</span>
+                        <span class="text-xs text-gray-400 font-medium"><i class="fa-solid fa-layer-group text-purple-400 mr-1"></i> Vol 3</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-diagram-project text-purple-400"></i> Graphs
+                    </h3>
+                    <ul class="text-xs text-gray-300 space-y-1.5 mb-4 pl-1">
+                        <li>• Representation: Adjacency List & Matrix</li>
+                        <li>• BFS & DFS Traversal</li>
+                        <li>• Topological Sort & Disjoint Set Union (DSU)</li>
+                        <li>• Shortest Path: Dijkstra, Bellman-Ford, Floyd-Warshall</li>
+                        <li>• MST: Prim's & Kruskal's Algorithms</li>
+                        <li>• SCC, Bridges, Articulation Points</li>
+                    </ul>
+                </div>
+                <div class="pt-3 border-t border-gray-800 flex items-center justify-between text-xs text-gray-400">
+                    <span><i class="fa-solid fa-code text-gray-500"></i> 60+ Questions</span>
+                    <span class="text-purple-400 font-semibold">Advanced Core</span>
+                </div>
+            </div>
+
+            <!-- MODULE 15 -->
+            <div class="module-card vol4 bg-dark-card border border-dark-border hover:border-green-500/50 rounded-2xl p-5 transition-all duration-200 flex flex-col justify-between" data-volume="4">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-green-500/10 text-green-400 border border-green-500/20">MODULE 15</span>
+                        <span class="text-xs text-gray-400 font-medium"><i class="fa-solid fa-layer-group text-green-400 mr-1"></i> Vol 4</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-coins text-green-400"></i> Greedy Algorithms
+                    </h3>
+                    <ul class="text-xs text-gray-300 space-y-1.5 mb-4 pl-1">
+                        <li>• Activity Selection Problem</li>
+                        <li>• Huffman Coding</li>
+                        <li>• Fractional Knapsack</li>
+                        <li>• Gas Station / Circular Tour</li>
+                        <li>• Interval Scheduling & Jump Game</li>
+                    </ul>
+                </div>
+                <div class="pt-3 border-t border-gray-800 flex items-center justify-between text-xs text-gray-400">
+                    <span><i class="fa-solid fa-bolt text-gray-500"></i> Optimal Choice</span>
+                    <span class="text-green-400 font-semibold">Strategic</span>
+                </div>
+            </div>
+
+            <!-- MODULE 16 -->
+            <div class="module-card vol4 bg-dark-card border border-dark-border hover:border-red-500/50 rounded-2xl p-5 transition-all duration-200 flex flex-col justify-between" data-volume="4">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-red-500/10 text-red-400 border border-red-500/20">MODULE 16</span>
+                        <span class="text-xs text-gray-400 font-medium"><i class="fa-solid fa-layer-group text-red-400 mr-1"></i> Vol 4</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-brain text-red-400"></i> Dynamic Programming
+                    </h3>
+                    <ul class="text-xs text-gray-300 space-y-1.5 mb-4 pl-1">
+                        <li>• Memoization (Top-down) vs Tabulation (Bottom-up)</li>
+                        <li>• 1D DP, 2D DP, Matrix DP</li>
+                        <li>• LIS (Longest Increasing Subsequence)</li>
+                        <li>• LCS (Longest Common Subsequence)</li>
+                        <li>• 0/1 Knapsack & Unbounded Knapsack</li>
+                        <li>• Digit DP, Tree DP, Bitmask DP</li>
+                    </ul>
+                </div>
+                <div class="pt-3 border-t border-gray-800 flex items-center justify-between text-xs text-gray-400">
+                    <span><i class="fa-solid fa-code text-gray-500"></i> 70+ Questions</span>
+                    <span class="text-red-400 font-semibold">MAANG Mastery</span>
+                </div>
+            </div>
+
+            <!-- MODULE 17 -->
+            <div class="module-card vol4 bg-dark-card border border-dark-border hover:border-indigo-500/50 rounded-2xl p-5 transition-all duration-200 flex flex-col justify-between" data-volume="4">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">MODULE 17</span>
+                        <span class="text-xs text-gray-400 font-medium"><i class="fa-solid fa-layer-group text-indigo-400 mr-1"></i> Vol 4</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-font text-indigo-400"></i> Tries
+                    </h3>
+                    <ul class="text-xs text-gray-300 space-y-1.5 mb-4 pl-1">
+                        <li>• Trie Node Structure & Construction</li>
+                        <li>• Fast Prefix Search & Insertion</li>
+                        <li>• Auto-Complete System Design</li>
+                        <li>• XOR Problems & Maximum XOR Pair</li>
+                    </ul>
+                </div>
+                <div class="pt-3 border-t border-gray-800 flex items-center justify-between text-xs text-gray-400">
+                    <span><i class="fa-solid fa-font text-gray-500"></i> Prefix Tree</span>
+                    <span class="text-indigo-400 font-semibold">Specialized</span>
+                </div>
+            </div>
+
+            <!-- MODULE 18 -->
+            <div class="module-card vol4 bg-dark-card border border-dark-border hover:border-purple-500/50 rounded-2xl p-5 transition-all duration-200 flex flex-col justify-between" data-volume="4">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-purple-500/10 text-purple-400 border border-purple-500/20">MODULE 18</span>
+                        <span class="text-xs text-gray-400 font-medium"><i class="fa-solid fa-layer-group text-purple-400 mr-1"></i> Vol 4</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-chess-board text-purple-400"></i> Backtracking
+                    </h3>
+                    <ul class="text-xs text-gray-300 space-y-1.5 mb-4 pl-1">
+                        <li>• Subsets Generation & Power Set</li>
+                        <li>• Permutations & Combinations</li>
+                        <li>• N-Queens Problem</li>
+                        <li>• Sudoku Solver</li>
+                        <li>• Combination Sum Variations</li>
+                    </ul>
+                </div>
+                <div class="pt-3 border-t border-gray-800 flex items-center justify-between text-xs text-gray-400">
+                    <span><i class="fa-solid fa-tree text-gray-500"></i> State Space Tree</span>
+                    <span class="text-purple-400 font-semibold">Exhaustive Search</span>
+                </div>
+            </div>
+
+            <!-- MODULE 19 -->
+            <div class="module-card vol4 bg-dark-card border border-dark-border hover:border-cyan-500/50 rounded-2xl p-5 transition-all duration-200 flex flex-col justify-between" data-volume="4">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">MODULE 19</span>
+                        <span class="text-xs text-gray-400 font-medium"><i class="fa-solid fa-layer-group text-cyan-400 mr-1"></i> Vol 4</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-binary text-cyan-400"></i> Bit Manipulation
+                    </h3>
+                    <ul class="text-xs text-gray-300 space-y-1.5 mb-4 pl-1">
+                        <li>• Binary Representations & Operators</li>
+                        <li>• XOR Tricks & Single Number Problems</li>
+                        <li>• Bitwise AND / OR / NOT / Shift</li>
+                        <li>• Bitmasking Subsets Representation</li>
+                        <li>• Essential Interview Bitwise Tricks</li>
+                    </ul>
+                </div>
+                <div class="pt-3 border-t border-gray-800 flex items-center justify-between text-xs text-gray-400">
+                    <span><i class="fa-solid fa-terminal text-gray-500"></i> Bitwise Ops</span>
+                    <span class="text-cyan-400 font-semibold">$O(1)$ Magic</span>
+                </div>
+            </div>
+
+            <!-- MODULE 20 -->
+            <div class="module-card vol4 bg-dark-card border border-dark-border hover:border-fuchsia-500/50 rounded-2xl p-5 transition-all duration-200 flex flex-col justify-between" data-volume="4">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-fuchsia-500/10 text-fuchsia-400 border border-fuchsia-500/20">MODULE 20</span>
+                        <span class="text-xs text-gray-400 font-medium"><i class="fa-solid fa-layer-group text-fuchsia-400 mr-1"></i> Vol 4</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-wand-magic-sparkles text-fuchsia-400"></i> Advanced Topics
+                    </h3>
+                    <ul class="text-xs text-gray-300 space-y-1.5 mb-4 pl-1">
+                        <li>• Segment Tree & Lazy Propagation</li>
+                        <li>• Fenwick Tree (Binary Indexed Tree)</li>
+                        <li>• Sparse Table ($O(1)$ Range Queries)</li>
+                        <li>• Suffix Array & Suffix Trie</li>
+                        <li>• Rolling Hash Techniques</li>
+                    </ul>
+                </div>
+                <div class="pt-3 border-t border-gray-800 flex items-center justify-between text-xs text-gray-400">
+                    <span><i class="fa-solid fa-shield-halved text-gray-500"></i> CP Level</span>
+                    <span class="text-fuchsia-400 font-semibold">Expert Level</span>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Detailed Study Plan Volumes Breakdown Section -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16">
+        <h2 class="text-2xl font-bold text-white mb-6 flex items-center gap-3">
+            <i class="fa-solid fa-route text-cyan-400"></i> 4-Volume Structured Course Study Plan
+        </h2>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-dark-card border border-dark-border p-4 rounded-xl">
+                <div class="text-xs font-mono font-bold text-emerald-400 mb-1">VOLUME 1</div>
+                <h4 class="text-sm font-bold text-white mb-2">Fundamentals & Linear Core</h4>
+                <p class="text-xs text-gray-400">Modules 1 to 5</p>
+                <p class="text-xs text-gray-300 mt-2">Introduction, Time Complexity, Arrays, Strings, Recursion</p>
+            </div>
+
+            <div class="bg-dark-card border border-dark-border p-4 rounded-xl">
+                <div class="text-xs font-mono font-bold text-cyan-400 mb-1">VOLUME 2</div>
+                <h4 class="text-sm font-bold text-white mb-2">Data Structures & Sorting</h4>
+                <p class="text-xs text-gray-400">Modules 6 to 11</p>
+                <p class="text-xs text-gray-300 mt-2">Sorting, Searching, Hashing, Linked Lists, Stack, Queue</p>
+            </div>
+
+            <div class="bg-dark-card border border-dark-border p-4 rounded-xl">
+                <div class="text-xs font-mono font-bold text-purple-400 mb-1">VOLUME 3</div>
+                <h4 class="text-sm font-bold text-white mb-2">Hierarchical & Graph Structures</h4>
+                <p class="text-xs text-gray-400">Modules 12 to 14</p>
+                <p class="text-xs text-gray-300 mt-2">Trees, Binary Search Trees, Heaps, Priority Queue, Graphs</p>
+            </div>
+
+            <div class="bg-dark-card border border-dark-border p-4 rounded-xl">
+                <div class="text-xs font-mono font-bold text-red-400 mb-1">VOLUME 4</div>
+                <h4 class="text-sm font-bold text-white mb-2">Algorithmic Mastery & Advanced</h4>
+                <p class="text-xs text-gray-400">Modules 15 to 20</p>
+                <p class="text-xs text-gray-300 mt-2">Greedy, DP, Tries, Backtracking, Bitwise, Advanced DS</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 text-center text-xs text-gray-500 border-t border-gray-800 pt-8">
+        <p>📚 Complete DSA Roadmap • Master Data Structures & Algorithms from Scratch</p>
+    </footer>
+
+    <!-- Interactive Script -->
+    <script>
+        function filterModules() {
+            const input = document.getElementById('searchInput').value.toLowerCase();
+            const cards = document.querySelectorAll('.module-card');
+
+            cards.forEach(card => {
+                const text = card.innerText.toLowerCase();
+                if (text.includes(input)) {
+                    card.style.display = "flex";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        }
+
+        function filterVolume(vol) {
+            const cards = document.querySelectorAll('.module-card');
+            const buttons = document.querySelectorAll('.vol-btn');
+
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-cyan-600', 'text-white');
+                btn.classList.add('bg-slate-800', 'text-gray-300');
+            });
+
+            event.currentTarget.classList.remove('bg-slate-800', 'text-gray-300');
+            event.currentTarget.classList.add('bg-cyan-600', 'text-white');
+
+            cards.forEach(card => {
+                if (vol === 'all') {
+                    card.style.display = "flex";
+                } else if (vol === 'vol1' && card.classList.contains('vol1')) {
+                    card.style.display = "flex";
+                } else if (vol === 'vol2' && card.classList.contains('vol2')) {
+                    card.style.display = "flex";
+                } else if (vol === 'vol3' && card.classList.contains('vol3')) {
+                    card.style.display = "flex";
+                } else if (vol === 'vol4' && card.classList.contains('vol4')) {
+                    card.style.display = "flex";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        }
+
+        let isCollapsed = false;
+        function toggleAllCards() {
+            const lists = document.querySelectorAll('.module-card ul');
+            isCollapsed = !isCollapsed;
+            lists.forEach(ul => {
+                ul.style.display = isCollapsed ? 'none' : 'block';
+            });
+        }
+    </script>
+</body>
+</html>
